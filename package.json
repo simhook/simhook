@@ -19,15 +19,25 @@
   "devDependencies": {
     "@fontsource/geist-mono": "^5.3.0",
     "@fontsource/instrument-sans": "^5.3.0",
-    "satori": "^0.33.4",
+    "satori": "^0.33.5",
     "sharp": "^0.35.5"
   },
   "pnpm": {
     "overrides": {
       "js-yaml@<4.3.2": "4.3.2",
-      "fast-uri@<3.1.8": "3.1.8",
       "smol-toml@<1.9.0": "1.9.0",
-      "source-map-js@<1.2.2": "1.2.2"
+      "source-map-js@<1.2.2": "1.2.2",
+      "fast-uri@<3.1.9": "3.1.9",
+      "hono@>=4 <4.13.16": "4.13.27",
+      "@hono/node-server@>=2 <2.1.6": "2.1.13",
+      "cross-spawn@>=7 <7.1.1": "7.1.2",
+      "body-parser@>=2 <2.4.0": "2.4.0",
+      "qs@>=6.7.0 <6.16.1": "6.17.2",
+      "semver@>=6 <6.3.2": "6.3.2",
+      "semver@>=7 <7.8.6": "7.8.6",
+      "fflate@0.7.3": "0.7.5",
+      "typescript-eslint@>=8 <8.76.0": "8.76.0",
+      "@typescript-eslint/parser@>=8 <8.76.0": "8.76.0"
     }
   }
 }
