@@ -11,7 +11,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/simhook ./cmd/simhook
 
-FROM alpine:3.21
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata wget \
     && adduser -D -H -u 10001 simhook
 COPY --from=build /out/simhook /usr/local/bin/simhook
