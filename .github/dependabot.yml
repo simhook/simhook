@@ -1,0 +1,72 @@
+# Updates arrive as a few grouped pull requests a week instead of a pile of
+# alerts: one for security fixes and one for routine minor and patch bumps
+# per ecosystem. Major versions come one per pull request, since those are
+# the ones that can break something. CI runs on each, so a green check means
+# the build, the tests, and the contract gates all passed on the new versions.
+version: 2
+updates:
+  # The pnpm workspace: web, site, and packages/*.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      npm-minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        patterns: ["*"]
+
+  - package-ecosystem: gomod
+    directory: /api
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    groups:
+      go-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      go-minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        patterns: ["*"]
+
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    groups:
+      android-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      android-minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        patterns: ["*"]
+
+  # Base images. Node stays on its LTS line until it is moved on purpose.
+  - package-ecosystem: docker
+    directories: [/api, /web, /site, /deploy/caddy]
+    schedule:
+      interval: monthly
+    groups:
+      base-images:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: node
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
