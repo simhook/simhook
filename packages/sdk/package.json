@@ -56,7 +56,7 @@
     "@simhook/contracts": "workspace:*",
     "@types/node": "^24.0.0",
     "tsdown": "^0.23.0",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vitest": "^4.1.12"
   }
 }
